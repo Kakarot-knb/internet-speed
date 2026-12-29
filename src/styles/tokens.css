@@ -1,0 +1,91 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · idea: "daylight RF and acoustic field instrument built for one-handed portrait mobile testing" · vibe: "crisp mineral paper, vermilion signal, quiet telemetry" · posture: restrained · axes: light/grotesk/chromatic-vermilion · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, trimmed decorative shadows and ambient glow down to flat mineral wells and 1px hairlines so live waveform owns the portrait screen */
+
+:root {
+  /* Palette — OKLCH mineral paper & vermilion signal */
+  --color-paper: oklch(96.8% 0.006 230);
+  --color-paper-2: oklch(93.4% 0.009 230);
+  --color-paper-3: oklch(89.5% 0.012 230);
+  --color-ink: oklch(19.5% 0.014 235);
+  --color-ink-2: oklch(34.0% 0.014 235);
+  --color-muted: oklch(46.5% 0.012 235);
+  --color-rule: oklch(83.5% 0.011 230);
+  --color-rule-strong: oklch(72.0% 0.012 230);
+
+  --color-accent: oklch(48.0% 0.190 28);
+  --color-accent-hover: oklch(43.5% 0.190 28);
+  --color-accent-active: oklch(39.5% 0.185 28);
+  --color-accent-soft: oklch(92.5% 0.032 28);
+  --color-accent-ink: oklch(98.5% 0.004 230);
+  --color-focus: oklch(48.0% 0.200 28);
+
+  --color-ok: oklch(44.5% 0.125 155);
+  --color-ok-soft: oklch(93.0% 0.025 155);
+  --color-warn: oklch(49.5% 0.140 70);
+  --color-warn-soft: oklch(93.5% 0.030 70);
+  --color-error: oklch(46.5% 0.190 22);
+  --color-error-soft: oklch(93.0% 0.030 22);
+
+  /* Typography */
+  --font-display: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-title: 1.25rem;
+  --text-section: 1.5rem;
+  --text-readout: clamp(2.5rem, 11vw, 3.5rem);
+  --text-readout-desktop: clamp(3rem, 5vw, 4.25rem);
+
+  /* Spacing */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-sheet: 20px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --nav-top-mobile: 52px;
+  --nav-bottom-mobile: 64px;
+  --nav-top-desktop: 60px;
+  --container-max: 1360px;
+
+  /* Z-index */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Motion */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Elevation */
+  --shadow-subtle: 0 1px 2px oklch(20% 0.014 235 / 0.06);
+}

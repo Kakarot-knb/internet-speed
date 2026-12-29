@@ -1,0 +1,276 @@
+.speed-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+  min-width: 0;
+}
+
+.speed-chart__legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  color: var(--color-ink-2);
+}
+
+.speed-chart__legend-items {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.speed-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  white-space: nowrap;
+}
+
+.speed-chart__legend-note {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.speed-chart__swatch {
+  display: inline-block;
+  width: 12px;
+  height: 2.5px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.speed-chart__swatch--download {
+  background-color: var(--color-accent);
+}
+
+.speed-chart__swatch--upload {
+  background-color: var(--color-ink-2);
+}
+
+.speed-chart__swatch--dashed {
+  width: 14px;
+  height: 0;
+  border-top: 1.5px dashed var(--color-ink-2);
+  border-radius: 0;
+}
+
+.speed-chart__swatch--drop {
+  width: 10px;
+  height: 10px;
+  color: var(--color-error);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.speed-chart__frame {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.speed-chart__frame--interactive {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.speed-chart__frame--interactive:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.speed-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.speed-chart__grid {
+  stroke: var(--color-rule);
+  stroke-width: 1;
+}
+
+.speed-chart__baseline {
+  stroke: var(--color-rule-strong);
+  stroke-width: 1;
+}
+
+.speed-chart__divider {
+  stroke: var(--color-rule-strong);
+  stroke-width: 1;
+}
+
+.speed-chart__median-line {
+  stroke: var(--color-ink-2);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.speed-chart__peak-line {
+  stroke: var(--color-rule-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.speed-chart__cursor {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.speed-chart__axis-label {
+  fill: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.speed-chart__phase-label {
+  fill: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+
+.speed-chart__peak-label {
+  fill: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--color-paper-2);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.speed-chart__line-download {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.speed-chart__line-upload {
+  fill: none;
+  stroke: var(--color-ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.speed-chart__wash-download {
+  fill: var(--color-accent-soft);
+  opacity: 0.72;
+}
+
+.speed-chart__wash-upload {
+  fill: var(--color-paper-3);
+  opacity: 0.85;
+}
+
+.speed-chart__dot-download {
+  fill: var(--color-paper-2);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.speed-chart__dot-download--active {
+  fill: var(--color-accent);
+  stroke: var(--color-paper);
+  stroke-width: 2;
+}
+
+.speed-chart__dot-upload {
+  fill: var(--color-paper-2);
+  stroke: var(--color-ink-2);
+  stroke-width: 2;
+}
+
+.speed-chart__dot-upload--active {
+  fill: var(--color-ink-2);
+  stroke: var(--color-paper);
+  stroke-width: 2;
+}
+
+.speed-chart__ping-stem {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.speed-chart__ping-cap {
+  fill: var(--color-accent);
+}
+
+.speed-chart__ping-cap--active {
+  fill: var(--color-accent);
+  stroke: var(--color-paper);
+  stroke-width: 1.5;
+}
+
+.speed-chart__drop-slot {
+  fill: var(--color-error-soft);
+  opacity: 0.55;
+}
+
+.speed-chart__drop-mark {
+  stroke: var(--color-error);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.speed-chart__hit {
+  fill: var(--color-paper-2);
+  fill-opacity: 0;
+  cursor: pointer;
+}
+
+.speed-chart__hit:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.speed-chart__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  padding: var(--space-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.speed-chart__readout {
+  min-height: 1.35em;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.speed-chart__readout--muted {
+  color: var(--color-muted);
+}
+
+.speed-chart__readout-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}

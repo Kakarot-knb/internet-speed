@@ -1,0 +1,296 @@
+.connection-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  padding: 0;
+  border: 1px solid var(--color-rule-strong);
+  border-bottom: 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  overflow: hidden;
+  z-index: var(--z-modal);
+  transition-property: transform, opacity;
+  transition-duration: var(--dur-short);
+  transition-timing-function: var(--ease-out);
+}
+
+.connection-sheet[data-dragging='true'] {
+  transition: none;
+}
+
+.connection-sheet::backdrop {
+  background-color: color-mix(in oklch, var(--color-ink) 38%, transparent);
+}
+
+.sheet-surface {
+  display: flex;
+  flex-direction: column;
+  max-height: 85dvh;
+  overflow: hidden;
+}
+
+.sheet-handle-zone {
+  flex-shrink: 0;
+  padding: var(--space-xs) var(--space-md) var(--space-sm);
+  border-bottom: 1px solid var(--color-rule);
+  touch-action: none;
+}
+
+.sheet-grab-bar {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-rule-strong);
+}
+
+.sheet-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.sheet-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.sheet-title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.sheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-sm);
+  row-gap: var(--space-3xs);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+.sheet-meta-net {
+  color: var(--color-ink-2);
+}
+
+.sheet-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -6px -8px -6px 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-2);
+  flex-shrink: 0;
+  transition-property: background-color, color;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+@media (hover: hover) {
+  .sheet-close-btn:hover {
+    background-color: var(--color-paper-2);
+    color: var(--color-ink);
+  }
+}
+
+.sheet-close-btn:active {
+  background-color: var(--color-paper-3);
+  color: var(--color-ink);
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.sheet-primary-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.sheet-metric-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+  padding-right: var(--space-sm);
+}
+
+.sheet-metric-col + .sheet-metric-col {
+  padding-right: 0;
+  padding-left: var(--space-md);
+  border-left: 1px solid var(--color-rule);
+}
+
+.sheet-metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.sheet-icon-down {
+  color: var(--color-accent);
+}
+
+.sheet-metric-value {
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+  line-height: 1.2;
+}
+
+.sheet-metric-unit {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  color: var(--color-muted);
+}
+
+.sheet-metric-peak {
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+}
+
+.sheet-waveform-well {
+  min-width: 0;
+}
+
+.sheet-details {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.sheet-detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.sheet-detail-key {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+.sheet-detail-val {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.sheet-detail-sub {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.sheet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+  padding: var(--space-sm) var(--space-md) max(var(--space-lg), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-rule);
+  background-color: var(--color-paper);
+}
+
+.sheet-copy-btn {
+  padding-inline: var(--space-md);
+}
+
+.sheet-delete-btn {
+  color: var(--color-error);
+  padding-inline: var(--space-sm);
+}
+
+@media (hover: hover) {
+  .sheet-delete-btn:hover {
+    background-color: var(--color-error-soft);
+    color: var(--color-error);
+  }
+}
+
+.sheet-delete-btn:active {
+  background-color: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+/* Tablet and desktop: centered modal */
+@media (min-width: 768px) {
+  .connection-sheet {
+    inset: 0;
+    margin: auto;
+    width: calc(100% - var(--space-xl));
+    max-width: 560px;
+    max-height: 88dvh;
+    border-bottom: 1px solid var(--color-rule-strong);
+    border-radius: var(--radius-lg);
+  }
+
+  .sheet-surface {
+    max-height: 88dvh;
+  }
+
+  .sheet-handle-zone {
+    padding: var(--space-md) var(--space-lg) var(--space-sm);
+    touch-action: auto;
+  }
+
+  .sheet-grab-bar {
+    display: none;
+  }
+
+  .sheet-body {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .sheet-footer {
+    padding: var(--space-sm) var(--space-lg) var(--space-md);
+  }
+}
+
+@media (pointer: coarse) {
+  .sheet-close-btn {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+  }
+}

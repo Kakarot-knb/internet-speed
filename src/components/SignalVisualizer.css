@@ -1,0 +1,285 @@
+.signal-viz {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.signal-viz__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+}
+
+.signal-viz__readout-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--space-2xs);
+}
+
+.signal-viz__value-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.signal-viz__value {
+  font-family: var(--font-mono);
+  font-size: var(--text-readout);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.signal-viz__value--muted {
+  color: var(--color-muted);
+}
+
+.signal-viz__unit {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.signal-viz__status {
+  min-height: 1.35em;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  line-height: 1.35;
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.signal-viz__status--error {
+  color: var(--color-error);
+}
+
+.signal-viz__status--offline {
+  color: var(--color-muted);
+}
+
+.signal-viz__motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-rule);
+  background-color: var(--color-paper);
+  color: var(--color-ink-2);
+  transition-property: background-color, border-color, color, opacity, transform;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+@media (hover: hover) {
+  .signal-viz__motion-toggle:hover:not(:disabled) {
+    background-color: var(--color-paper-3);
+    border-color: var(--color-rule-strong);
+    color: var(--color-ink);
+  }
+}
+
+.signal-viz__motion-toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  transition: none;
+}
+
+.signal-viz__motion-toggle:active:not(:disabled) {
+  transform: scale(0.96);
+  background-color: var(--color-paper-3);
+}
+
+.signal-viz__motion-toggle[aria-pressed='true']:not(:disabled) {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.signal-viz__motion-toggle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Progress hairline using transform: scaleX only (no width animation) */
+.signal-viz__progress-track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-rule);
+  overflow: hidden;
+}
+
+.signal-viz__progress-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  background-color: var(--color-accent);
+  transition-property: transform, opacity, background-color;
+  transition-duration: var(--dur-short);
+  transition-timing-function: var(--ease-out);
+}
+
+.signal-viz__progress-fill--active {
+  opacity: 1;
+}
+
+.signal-viz__progress-fill--upload {
+  background-color: var(--color-ink-2);
+}
+
+/* Portrait canvas stage */
+.signal-viz__stage {
+  position: relative;
+  width: 100%;
+  height: 212px;
+  background-color: var(--color-paper-2);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.signal-viz__stage--interactive {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.signal-viz__stage--interactive:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.signal-viz__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Compact 4-column metric strip separated by a single top hairline */
+.signal-viz__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--color-rule);
+  background-color: var(--color-paper-2);
+}
+
+.signal-viz__metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+  padding: var(--space-sm) var(--space-xs);
+}
+
+.signal-viz__metric + .signal-viz__metric {
+  border-left: 1px solid var(--color-rule);
+}
+
+.signal-viz__metric-label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  line-height: 1.25;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.signal-viz__metric-value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  margin: 0;
+  min-width: 0;
+}
+
+.signal-viz__metric-num {
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 3.6vw, 1.0625rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.signal-viz__metric-num--empty {
+  color: var(--color-muted);
+}
+
+.signal-viz__metric-unit {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  line-height: 1.2;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+@media (min-width: 390px) {
+  .signal-viz__stage {
+    height: 236px;
+  }
+
+  .signal-viz__metric {
+    padding: var(--space-sm) var(--space-sm);
+  }
+}
+
+@media (min-width: 640px) {
+  .signal-viz__stage {
+    height: 268px;
+  }
+
+  .signal-viz__header {
+    padding: var(--space-lg) var(--space-lg) var(--space-sm);
+  }
+
+  .signal-viz__metric {
+    padding: var(--space-sm) var(--space-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .signal-viz__value {
+    font-size: var(--text-readout-desktop);
+  }
+
+  .signal-viz__stage {
+    height: 320px;
+  }
+
+  .signal-viz__metric-num {
+    font-size: var(--text-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-viz__motion-toggle,
+  .signal-viz__progress-fill {
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,55 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.app-main {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-top: var(--space-md);
+  padding-inline: var(--space-md);
+  padding-bottom: calc(var(--nav-bottom-mobile) + env(safe-area-inset-bottom) + var(--space-lg));
+}
+
+@keyframes view-stage-enter {
+  from {
+    opacity: 0.92;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-stage {
+  width: 100%;
+  animation: view-stage-enter var(--dur-short) var(--ease-out);
+}
+
+@media (min-width: 768px) {
+  .app-main {
+    padding-top: var(--space-lg);
+    padding-inline: var(--space-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-main {
+    padding-top: var(--space-xl);
+    padding-inline: var(--space-lg);
+    padding-bottom: var(--space-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-stage {
+    animation: none;
+  }
+}
